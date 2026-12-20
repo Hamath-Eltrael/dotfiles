@@ -1,0 +1,22 @@
+# Für die besten Videos aus einer playlist inklusive dem besten Audio zusammengemischt mit den Untertieln als MKV ohne Einbrennen der Untertitl:
+yt-dlp -f "bestvideo+bestaudio/best" --merge-output-format mkv --write-subs --embed-subs --embed-thumbnail -o "%(title)s.%(ext)s" --yes-playlist [URL]
+
+# Für das beste Audio aus einer Playlist als m4a:
+yt-dlp -f "bestaudio[ext=m4a]" --yes-playlist [URL] 
+
+# Für einzelne Audios oder Videos kann der Selbe befehl verwendet werden. Man kann, muss aber nicht den "--yes-playlist" entfernen
+
+# Bei problemen, das man angmeldet sein soll (Sign-in to confirm you're not a bot), hilft:
+--cokies-from-browser [BROWSERNAME z.b. "firefox"]
+
+# wenn mehrere playlist geladen werden sollen, die evtl. die selbe datei (ggf. unter anderen namen) haben, sollte noch das folgende verwendet werden. Es trackt in der "archive.txt" die bereits geladenen videos
+--download-archive archive.txt
+
+# bei Verbindungsproblemen, z.b. das die gegenstelle die verbindung beendent können diese optionen helfen:
+--retries [z.b. 10]
+--fragment-retriest [z.b. 10]
+
+# für nur einen Teil eines Videos einfach noch das hinzuzfügen:
+# Beim HH:MM:SS format, können vornestehende nullen weggelassen wernde z.b. MM:SS, es muss aber einheitlich sein.
+# das "*" gibt an, das auch nur der Teil geladen wernde soll. Ohne "*" wird das gesamte video geladen und dann geschnitten
+--download-section "*[HH:MM:SS]-[HH:MM:SS]"

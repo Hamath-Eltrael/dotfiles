@@ -1,0 +1,6 @@
+[Unit]
+Description=Benachrichtigung bei Cache-Fehler
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/notify-send -u critical "Schwerwiegender Cache-Fehler" "Die Shader-Caches konnten nicht in die RAM-Disk verlinkt werden! Siehe ~/.config/systemd/user/init-cache.service und ~/scrtips/RAM-Disk-Checker.sh für weitere denkanstöße." && /usr/bin/notify-send -u critical "Steam sofort beenden!" "Aufgrund des Shader-Cache-Symlink-Fehler sollte Steam schnellstmöglich beendet werden um probleme zu vermeiden. Allerdings sollte Steam auch nicht Starten."

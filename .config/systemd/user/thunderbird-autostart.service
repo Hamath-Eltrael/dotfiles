@@ -1,0 +1,14 @@
+[Unit]
+Description= Thunderbird (Verzögert nach GUI-Start)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/thunderbird
+Restart=on-failure
+# Verhindert, dass systemd bei schnellen Abstürzen sofort aufgibt
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

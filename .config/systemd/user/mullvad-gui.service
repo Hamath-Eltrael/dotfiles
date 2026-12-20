@@ -1,0 +1,17 @@
+[Unit]
+Description=Mullvad GUI
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=Simple
+# 1. Vorab-Prüfung: Startet die GUI NUR, wenn der Daemon aktiv ist
+ExecStartPre=/usr/bin/mullvad status
+
+ExecStartPre=/usr/bin/bash -c 'for i in {1..10}; do systemctl --user show-environment | grep -q WAYLAND_DISPLAY && exit 0; sleep 1; done; exit 1'
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/bin/mullvad-vpn
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=Simpler KTorrent Autostarter, nur wenn Mullvad verbunden ist.
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+
+# 1. Vorab-Prüfung: Startet nur, wenn das VPN-Interface überhaupt existiert
+ExecStartPre=/usr/bin/bash -c 'ip link show wg0-mullvad'
+
+ExecStart=/usr/bin/ktorrent
+
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=graphical-session.target

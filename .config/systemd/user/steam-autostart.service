@@ -1,0 +1,18 @@
+[Unit]
+Description=Steam (Verzögerter Autostart nach Cache-Link und GUI-Start)
+Requires=init-cache.service
+After=init-cache.service
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/bash -c 'for i in {1..10}; do systemctl --user show-environment | grep -q WAYLAND_DISPLAY && exit 0; sleep 1; done; exit 1'
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/bin/steam -silent
+Restart=on-failure
+# Verhindert, dass systemd bei schnellen Abstürzen sofort aufgibt
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

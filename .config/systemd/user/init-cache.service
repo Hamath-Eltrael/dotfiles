@@ -1,0 +1,14 @@
+[Unit]
+Description=Symlinke Shader-Caches in die RAM-Disk für /home/hamath/.cache
+# Wartet, bis das lokale Dateisystem (inkl. fstab RAM-Disks) bereit ist
+After=local-fs.target
+
+[Service]
+Type=oneshot
+# Führt die Befehle direkt nacheinander aus (&& sorgt dafür, dass es stoppt, falls ein Fehler auftritt)
+ExecStart=/usr/bin/bash -c 'mkdir -p /home/hamath/.cache && rm -rf /home/hamath/.cache/mesa_shader_cache* && ln -s /home/hamath/.local/share/persisten_caches/mesa_shader_cache/ /home/hamath/.cache/mesa_shader_cache && ln -s /home/hamath/.local/share/persisten_caches/mesa_shader_cache_db/ /home/hamath/.cache/mesa_shader_cache_db && chmod 700 /home/hamath/.cache'
+RemainAfterExit=no
+OnFailure=cache-fehler.service
+
+[Install]
+WantedBy=default.target

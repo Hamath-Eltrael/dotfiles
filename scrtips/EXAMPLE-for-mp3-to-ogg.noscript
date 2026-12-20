@@ -1,0 +1,1 @@
+ffmpeg -i datei.mp3 -c:a libvorbis -q:a 5 datei.ogg

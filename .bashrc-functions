@@ -1,5 +1,5 @@
 # funtion for startup command with automatic update-detection
-startup-function() {
+update-function() {
 	echo "Checking for Updates..."
 	checkupdates > /dev/null
 	if [[ $? == 2 ]]; then
@@ -9,8 +9,23 @@ startup-function() {
 		archnews
 		sudo pacman -Syu
 	fi
-	startx
+}
 
+test_pkg() {
+    podman run --rm -it \
+      -v .:/build:ro \
+      docker.io/library/archlinux:latest \
+      bash -c "
+        mkdir -p /tmp/package-test && cd /tmp/package-test && \
+        pacman -Syu --noconfirm --needed base-devel && \
+        useradd -m -G wheel builduser && \
+        passwd -d builduser && \
+        echo 'builduser ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers && \
+        cp -r /build/. . && \
+        chown -R builduser:builduser . && \
+        su builduser -c 'makepkg -sif --noconfirm' && \
+	su - builduser
+      "
 }
 
 # function to get the latest arch-news

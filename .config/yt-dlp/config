@@ -1,0 +1,6 @@
+
+# damit die einzelnen downloadfragmente und dateien im RAM gelanden und dort zusammengeführt werden, bevor der Fertig dann in den richtigen ordner geht
+--paths "temp:/tmp/yt-dlp/%(title)s"
+
+# Cache und verwaiste Ordner nach Erfolg bereinigen
+--rm-cache-dir

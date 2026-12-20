@@ -1,0 +1,8 @@
+[user]
+	email = hamath@hamath.de
+	name = Hamath Eltrael
+[core]
+	editor = nvim
+[alias]
+#	fad = !git fetch && git reset FETCH_HEAD && git diff -R
+#	ersetzt durch die bessere version von nacheinander erst ```git fetch``` dann ```git diff FETCH_HEAD```

@@ -55,3 +55,4 @@ syntax on
 set background=dark
 filetype plugin indent on
 set showmatch
+set clipboard+=unnamedplus

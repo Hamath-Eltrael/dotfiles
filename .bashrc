@@ -8,7 +8,7 @@
 # enable color support of ls and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
-    alias ls='eza --icons=always  --color=auto --hyperlink --group-directories-first'
+    alias ls='eza --icons=always --color=auto --hyperlink --group-directories-first'
     alias tree='eza --tree --icons=always --color=auto --hyperlink'
     alias dir='dir --color=auto'
     alias vdir='vdir --color=auto'
@@ -35,24 +35,30 @@ fi
 PS1='\[\e[1;34m\]\u\[\e[m\]@\[\e[1;34m\]\h\[\e[m\]:\W \$ '
 
 # New commands
-alias ll='eza --icons=always  --color=auto --hyperlink --group-directories-first -lh'
-alias la='eza --icons=always  --color=auto --hyperlink --group-directories-first -lahg'
-alias lga='eza --icons=always  --color=auto --hyperlink --group-directories-first -lahg --git'
-alias lg='eza --icons=always  --color=auto --hyperlink --group-directories-first -lh --git'
-alias order66='sudo pacman -Qtdq | sudo pacman -Rns -'
+# alias ll='eza --icons=always  --color=auto --hyperlink --group-directories-first -lh'
+# alias la='eza --icons=always  --color=auto --hyperlink --group-directories-first -lahg'
+# alias lga='eza --icons=always  --color=auto --hyperlink --group-directories-first -lahg --git'
+# alias lg='eza --icons=always  --color=auto --hyperlink --group-directories-first -lh --git'
+alias la='eza --icons=always  --color=auto --hyperlink --group-directories-first -lahg --git'
+alias ll='eza --icons=always  --color=auto --hyperlink --group-directories-first -lh --git'
+alias order66='sudo pacman -Qtdq | sudo pacman -Rn - && echo "Execute again, until nothing is left"'
 # alias startup='archnews && sudo pacman -Syu && startx'
-alias startup='startup-function'
-alias screensaver='sleep .5 && xset s activate'
+alias startup='update-function && systemctl --user start sway.service'
+alias better-shutdown='update-function && shutdown'
+alias ram='sudo ~/scrtips/Better-RAM-Checker.sh'
+# `git fad` holt die neuesten Updates (z.B. AUR-PKGBUILD) und zeigt den Unterschied zu lokalen Änderungen, ohne sie zu löschen. `git restore .` wendet es dann an.
+#git config --global alias.fad "!git fetch && git reset FETCH_HEAD && git diff -R"
+#	ersetzt durch die bessere version von nacheinander erst ```git fetch``` dann ```git diff FETCH_HEAD```
 
 # Modefied commands
 alias reboot='sudo reboot now' 
 alias shutdown='shutdown now' 
 alias ssh='kitty +kitten ssh -Y'
-alias clear='clear && neofetch'
+alias clear='clear && fastfetch -c /home/hamath/.config/fastfetch/clear-config.jsonc'
 alias rm='rm -I'
 
-# Displays neofetch in new terminal
-neofetch
+# Displays fastfetch -c /home/hamath/.config/fastfetch/clear-config.jsonc in new terminal
+fastfetch -c /home/hamath/.config/fastfetch/clear-config.jsonc
 
 # source the functions-file
 source ~/.bashrc-functions
